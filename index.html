@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Paralelogrammás, szürkeárnyalatos képkompozíció</title>
+        <style>
+            /*div {
+                border: 1px solid red;
+            }*/
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                display: flex;
+                background: #222;
+                height: 100vh;
+                align-items: center;
+                justify-content: center;
+            }
+            .container {
+                display: flex;
+                width: 1100px;
+                height: 400px;
+                border: 1px solid red;
+                overflow: hidden;
+            }
+            .image {
+                width: 419px;
+                height: 100%;
+                /*float: left;*/
+                flex-shrink: 0;
+                /*background-color:aquamarine;*/
+                background-size: cover;
+                background-position: center;
+                transition: filter 1s ease;
+            }
+            .left, .middle {
+                filter: grayscale(100%);
+            }
+            .left:hover, .middle:hover {
+                filter: grayscale(0%);
+            }
+            .left{
+                clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 0% 100%);
+            }
+            .middle {
+                clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+                margin-left: -80px;
+            }
+            .right {
+                clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+                margin-left: -80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="image left" style="background-image: url('image1.jpg');"></div>
+            <div class="image middle" style="background-image: url('image2.jpg');"></div>
+            <div class="image right" style="background-image: url('image3.jpg');"></div>
+        </div>
+    </body>
+</html>
